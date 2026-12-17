@@ -1072,8 +1072,11 @@
 
       function fadeLogoOut(){
         introLogo.classList.add('fade-out');
+        /* the side tab belongs to the landing screen only — if the visitor
+           already scrolled past the intro before this timer fired, leave it
+           hidden (the header badge has taken over by then) */
         var promoRibbonReveal = document.getElementById('promoRibbon');
-        if(promoRibbonReveal) promoRibbonReveal.classList.add('show');
+        if(promoRibbonReveal && !introDismissed) promoRibbonReveal.classList.add('show');
         /* the typed line waits a beat after the logo finishes fading out
            (so the two never show at once), then pops up */
         setTimeout(startTyping, LOGO_FADE_MS + TYPE_START_DELAY_MS);
