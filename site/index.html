@@ -2827,6 +2827,7 @@
       var nextBtn = root.querySelector('.c3d-arrow.next');
       var TRANSITION_MS = 500;  // must match the .c3d-item transition duration
       var HOLD_MS = 1500;       // how long each photo rests before auto-advancing
+      var FIRST_SPIN_MS = 1000; // pause after scrolling into view before the first spin
 
       /* auto-rotate only while any part of the carousel is on screen; a manual
          arrow tap or swipe also goes through go(), which restarts the hold so
@@ -2847,8 +2848,8 @@
         new IntersectionObserver(function(entries){
           var wasOnScreen = onScreen;
           onScreen = entries[0].isIntersecting;
-          /* start spinning the moment it scrolls into view, no initial wait */
-          scheduleAuto(onScreen && !wasOnScreen ? 0 : HOLD_MS);
+          /* first spin comes a beat sooner than the regular hold */
+          scheduleAuto(onScreen && !wasOnScreen ? FIRST_SPIN_MS : HOLD_MS);
         }, {threshold:0}).observe(root);
       }
 
