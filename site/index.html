@@ -328,6 +328,11 @@
     font-size:clamp(2.6rem, 7vw, 5.4rem); max-width:16ch; color:var(--ink); font-weight:700;
     line-height:1.0; letter-spacing:-0.03em; margin:0;
   }
+  /* soft dark outline on the big landing-page words so they pop off the footage;
+     paint-order puts the stroke behind the fill so it doesn't thin the letters */
+  .intro-copy h1, .vscrub-copy h2{
+    -webkit-text-stroke:3px rgba(0,0,0,0.6); paint-order:stroke fill;
+  }
   .intro-copy h1 div{display:block;}
   .intro-ch{display:inline-block; opacity:0; transform:translateY(3px); transition:opacity .4s ease, transform .4s ease;}
   .intro-ch.on{opacity:1; transform:translateY(0);}
@@ -369,7 +374,7 @@
   /* only the final caption ("Colors That Create Memories") switches face — the
      other two captions in this same component keep the site's Fraunces */
   #vscrubCopy3 h2{
-    font-family:'Instrument Serif', 'Fraunces', serif; font-style:italic; font-weight:400;
+    font-family:'Instrument Serif', 'Fraunces', serif; font-style:normal; font-weight:400;
     line-height:1.04; letter-spacing:-0.018em;
   }
   .vscrub-progress{
