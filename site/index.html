@@ -109,6 +109,14 @@
      overscroll-behavior-x only suppresses the bounce itself and doesn't
      change how/whether JS gets to intercept the gesture. */
   html, body{overscroll-behavior-x:none; max-width:100%;}
+  /* once the intro is gone, tell the browser itself that the page only pans
+     up/down. iOS Safari commits to a sideways pan on the very first finger
+     movement, before any JS can tell which way the swipe is going, so the
+     JS swipe-blocker alone still let the page slide over and show a black
+     strip. Not applied during the intro, whose own touch handling needs it
+     off. Sideways scrollers (story carousel, reviews) scroll themselves, so
+     they still swipe; the before/after gallery swipes via pointer events. */
+  html.intro-done{touch-action:pan-y;}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
@@ -1136,6 +1144,7 @@
         /* instant cut — no transition, no delay */
         if(introEl) introEl.classList.add('leaving');
         html.classList.remove('intro-lock');
+        html.classList.add('intro-done');
         document.body.classList.remove('intro-lock');
         window.removeEventListener('wheel', onWheel, {passive:false});
         window.removeEventListener('touchmove', onTouchMove, {passive:false});
