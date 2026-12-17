@@ -181,11 +181,11 @@
   .nav-links a:hover::after{width:100%;}
   .nav-cta{
     display:inline-flex; align-items:center; gap:8px;
-    background:var(--ink); color:var(--bg);
+    background:var(--ochre-light); color:#191305;
     padding:11px 22px; border-radius:2px; font-size:14px; font-weight:600;
     transition:background .25s var(--ease), transform .25s var(--ease);
   }
-  .nav-cta:hover{background:var(--ochre-light); transform:translateY(-1px);}
+  .nav-cta:hover{background:#e8b877; transform:translateY(-1px);}
   .nav-toggle{display:none; background:none; border:none; color:var(--ink); font-size:24px;}
 
   /* ---------- "10% OFF" badge that takes over from the ribbon in the header,
@@ -756,22 +756,23 @@
 
   /* ---------- 10% off promo ribbon (left edge) ---------- */
   .promo-ribbon{
-    position:fixed; left:0; top:50%; z-index:150; border:none; cursor:pointer;
+    position:fixed; left:0; top:50%; z-index:150; cursor:pointer;
+    border:1px solid rgba(255,255,255,0.35); border-left:none;
     display:flex; flex-direction:column; align-items:center; gap:10px;
     padding:18px 9px 16px; border-radius:0 12px 12px 0;
-    background:var(--ochre-light); color:#191305;
+    background:#0b0b0c; color:#fff;
     box-shadow:4px 0 20px rgba(0,0,0,0.25);
     transform:translate(-100%, -50%); opacity:0;
     transition:transform .6s var(--ease), opacity .6s var(--ease);
   }
   .promo-ribbon.show{transform:translate(0, -50%); opacity:1;}
-  .promo-ribbon:hover{background:#e8b877;}
+  .promo-ribbon:hover{background:#1c1c1e;}
   .promo-ribbon-icon{width:19px; height:19px; flex:0 0 auto;}
   .promo-ribbon-text{
     writing-mode:vertical-rl; transform:rotate(180deg); font-size:13.5px; font-weight:700;
     letter-spacing:0.04em;
   }
-  .promo-ribbon-divider{width:20px; height:1px; background:rgba(25,19,5,0.35);}
+  .promo-ribbon-divider{width:20px; height:1px; background:rgba(255,255,255,0.4);}
   .promo-ribbon-chevron{font-size:18px; line-height:1; font-weight:700; animation:promoNudge 2.2s ease-in-out infinite;}
   @keyframes promoNudge{0%,100%{transform:translateX(0);} 50%{transform:translateX(3px);}}
   @media (prefers-reduced-motion: reduce){.promo-ribbon-chevron{animation:none;}}
