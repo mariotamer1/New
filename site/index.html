@@ -772,44 +772,54 @@
   @media (prefers-reduced-motion: reduce){.promo-ribbon-chevron{animation:none;}}
   @media (max-width:700px){.promo-ribbon{padding:15px 7px 13px; gap:8px;}}
 
-  /* ---------- promo popup: a light card, by design, unlike the rest of the site's modals ----------
+  /* ---------- promo popup: black card with a white outline ----------
      .qe-modal.promo-modal (not just .promo-modal) so this reliably wins over
      .qe-modal's own background/color despite .qe-modal being declared later */
-  .qe-modal.promo-modal{border-color:rgba(0,0,0,0.1); color:#1c1c1c; position:relative;}
+  .qe-modal.promo-modal{
+    border:2px solid rgba(255,255,255,0.9); border-radius:16px; color:#fff; position:relative;
+    background:#0b0b0c;
+  }
   /* smaller than the other modals on purpose — enough room to show the
      background behind it is still a live page, not edge-to-edge */
   .qe-overlay.promo-overlay{padding:24px 18px;}
-  .qe-modal.promo-modal{max-width:360px; max-height:94vh; padding:18px 18px 18px; overflow-x:hidden;}
-  .promo-modal .qe-close{color:#8a8578; z-index:2;}
-  .promo-modal .qe-close:hover{color:#1c1c1c;}
-  /* decorative torn-paint-stroke corners, painted as background gradients
-     instead of ::before/::after boxes — a positioned pseudo-element (even one
-     clipped from view) still counts toward the card's scrollHeight/scrollWidth,
-     which was quietly forcing a scrollbar even when the real content fit.
-     A background paints outside normal layout, so it never does that. */
-  .qe-modal.promo-modal{
-    background-color:#faf7f1;
-    background-repeat:no-repeat;
-    background-image:
-      linear-gradient(122deg, rgba(234,224,206,0) 0%, rgba(234,224,206,0.95) 35%, rgba(234,224,206,0.95) 65%, rgba(234,224,206,0) 100%),
-      linear-gradient(122deg, rgba(224,168,98,0) 0%, rgba(224,168,98,0.9) 35%, rgba(224,168,98,0.9) 65%, rgba(224,168,98,0) 100%);
-    background-position: -70px -30px, calc(100% + 70px) calc(100% + 30px);
-    background-size: 220px 110px, 220px 110px;
-  }
-  .promo-modal > *{position:relative; z-index:1;}
+  .qe-modal.promo-modal{max-width:360px; max-height:94vh; padding:22px 20px 20px; overflow-x:hidden;}
+  .promo-modal .qe-close{color:#fff; z-index:2;}
+  .promo-modal .qe-close:hover{color:var(--ochre-light);}
   .promo-logo{display:block; margin:0 auto 10px; height:34px; width:auto; border-radius:7px; box-shadow:0 6px 14px rgba(0,0,0,0.18);}
-  .promo-logo-offer{display:block; margin:0 auto 16px; width:min(86%, 300px); height:auto;}
+  .promo-logo-offer{display:block; margin:0 auto 14px; width:min(60%, 190px); height:auto;}
 
-  .promo-num-dark{color:#1c1c1c;}
-  .promo-divider{display:block; width:40px; height:2px; background:var(--ochre-light); margin:0 auto 22px;}
+  .promo-offer-brush{
+    position:relative; width:100%; aspect-ratio:520/170; margin:0 auto 6px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .promo-offer-brush svg{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-2deg);}
+  .promo-offer-brush-text{
+    position:relative; z-index:1; text-align:center;
+    font-family:'Fraunces', Georgia, serif; font-weight:700; font-style:italic;
+    font-size:clamp(28px,9.5vw,38px); line-height:1; color:#111; letter-spacing:-0.01em;
+  }
+  .promo-sub-offer{
+    text-align:center; color:#fff; font-size:13px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.14em; margin-bottom:18px;
+  }
+  .promo-num-dark{color:#fff;}
   .promo-modal .promo-phone-field{position:relative;}
-  .promo-modal .promo-phone-field input{padding-left:44px; background:#fff; border-color:rgba(0,0,0,0.15); color:#1c1c1c;}
-  .promo-modal .promo-phone-field input::placeholder{color:#8a8578; opacity:1;}
-  .promo-phone-icon{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:#8a8578; pointer-events:none;}
-  .promo-modal .qe-exit{color:#8a8578;}
-  .promo-modal .qe-exit:hover{color:#1c1c1c;}
+  .promo-modal .promo-phone-field input{
+    padding-left:44px; background:transparent; border:1px solid rgba(255,255,255,0.6); color:#fff;
+  }
+  .promo-modal .promo-phone-field input::placeholder{color:rgba(255,255,255,0.75); opacity:1;}
+  .promo-phone-icon{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:#fff; pointer-events:none;}
+  .promo-modal .qe-exit{color:rgba(255,255,255,0.8);}
+  .promo-modal .qe-exit:hover{color:#fff;}
+  .promo-modal .btn-primary{background:#faf7f1; color:#111;}
+  .promo-modal .btn-primary:hover{background:#fff;}
   .promo-submit-btn{width:100%; margin-top:6px; display:flex; align-items:center; justify-content:space-between; gap:10px;}
   .promo-arrow{width:20px; height:20px; flex:0 0 auto;}
+  .promo-trust-line{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:16px; color:rgba(255,255,255,0.75); font-size:12px; text-align:center; line-height:1.4;
+  }
+  .promo-trust-line svg{width:15px; height:15px; flex:0 0 auto;}
 
   .promo-big-off{
     font-family:'Fraunces', Georgia, serif; font-weight:700; text-align:center; line-height:1;
@@ -817,28 +827,28 @@
   }
   .promo-coupon-sub{
     display:flex; align-items:center; justify-content:center; gap:14px;
-    text-transform:uppercase; letter-spacing:0.14em; font-weight:700; font-size:12px; color:#1c1c1c;
-    margin-bottom:10px;
+    text-transform:uppercase; letter-spacing:0.14em; font-weight:700; font-size:12px; color:#fff;
+    margin-bottom:18px;
   }
-  .promo-sub-line{width:26px; height:2px; background:var(--ochre-light); display:inline-block;}
-  .promo-code-label{text-align:center; text-transform:uppercase; letter-spacing:0.1em; font-size:10.5px; color:#8a8578; margin-bottom:5px;}
+  .promo-sub-line{width:26px; height:2px; background:#fff; display:inline-block;}
+  .promo-code-label{text-align:center; text-transform:uppercase; letter-spacing:0.1em; font-size:10.5px; color:rgba(255,255,255,0.65); margin-bottom:5px;}
   .promo-code-row{
-    display:flex; align-items:stretch; background:#efe9dc; border-radius:10px; overflow:hidden;
-    margin-bottom:8px;
+    display:flex; align-items:stretch; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.5);
+    border-radius:10px; overflow:hidden; margin-bottom:8px;
   }
-  .promo-code-text{flex:1; display:flex; align-items:center; justify-content:center; padding:9px 8px; font-size:clamp(15px,4.5vw,19px); font-weight:700; color:#1c1c1c; word-break:break-all;}
+  .promo-code-text{flex:1; display:flex; align-items:center; justify-content:center; padding:9px 8px; font-size:clamp(15px,4.5vw,19px); font-weight:700; color:#fff; word-break:break-all;}
   .promo-copy-icon-btn{
     flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:46px;
-    background:var(--ochre-light); border:none; color:#191305; cursor:pointer; transition:background .2s var(--ease);
+    background:#faf7f1; border:none; color:#111; cursor:pointer; transition:background .2s var(--ease);
   }
   .promo-copy-icon-btn svg{width:17px; height:17px;}
-  .promo-copy-icon-btn:hover{background:#e8b877;}
+  .promo-copy-icon-btn:hover{background:#fff;}
   .promo-copy-icon-btn.copied{background:#b7d6a8;}
   .promo-copy-full-btn{width:100%; margin-top:2px; display:flex; align-items:center; justify-content:center; gap:10px; padding-top:12px; padding-bottom:12px;}
   .promo-copy-full-btn svg{width:16px; height:16px; flex:0 0 auto;}
   .promo-copy-full-btn.copied{background:#b7d6a8;}
-  .promo-coupon-expires{text-align:center; color:#6b665c; font-size:12px; margin-bottom:8px;}
-  .promo-coupon-note{color:#6b665c; font-size:11.5px; line-height:1.4; text-align:center; margin-bottom:8px;}
+  .promo-coupon-expires{text-align:center; color:rgba(255,255,255,0.7); font-size:12px; margin-bottom:8px;}
+  .promo-coupon-note{color:rgba(255,255,255,0.65); font-size:11.5px; line-height:1.4; text-align:center; margin-bottom:8px;}
 
   .todo-flag{
     display:inline-block; margin-top:10px; font-size:12.5px; color:var(--ochre-light);
@@ -1659,8 +1669,14 @@
   <div class="qe-modal promo-modal">
     <button class="qe-close" id="promoCloseBtn" aria-label="Close">✕</button>
     <div id="promoOfferView">
-      <img src="promo-logo-offer.png" alt="YGM Painting — 10% Off Your Next Painting Project" class="promo-logo-offer">
-      <span class="promo-divider"></span>
+      <img src="promo-logo-white.png" alt="YGM Painting" class="promo-logo-offer">
+      <div class="promo-offer-brush">
+        <svg viewBox="0 0 520 170" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#fff" d="M 8,78 C 8,78 30,40 70,42 C 110,44 130,60 170,50 C 210,40 230,58 270,52 C 310,46 330,62 370,50 C 410,38 430,56 468,48 C 495,42 508,58 508,78 C 508,98 495,114 468,108 C 430,100 410,118 370,106 C 330,94 310,110 270,104 C 230,98 210,116 170,106 C 130,96 110,112 70,104 C 30,96 8,118 8,98 Z"/>
+        </svg>
+        <span class="promo-offer-brush-text">10% OFF</span>
+      </div>
+      <p class="promo-sub-offer">Your Next Painting Project</p>
       <form id="promoForm">
         <div class="qe-field promo-phone-field">
           <svg class="promo-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1670,8 +1686,11 @@
           <span>Get My Discount</span>
           <svg class="promo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
-        <button type="button" class="qe-exit" id="promoExitBtn1">Exit</button>
-        <p id="promoFormError" style="display:none; margin-top:14px; font-size:13.5px; color:#b84848; text-align:center;">
+        <p class="promo-trust-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Your information is private and won't be shared.
+        </p>
+        <p id="promoFormError" style="display:none; margin-top:14px; font-size:13.5px; color:#ff9d9d; text-align:center;">
           Something went wrong — please try again in a moment.
         </p>
       </form>
