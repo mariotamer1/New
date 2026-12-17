@@ -2826,7 +2826,7 @@
       var prevBtn = root.querySelector('.c3d-arrow.prev');
       var nextBtn = root.querySelector('.c3d-arrow.next');
       var TRANSITION_MS = 500;  // must match the .c3d-item transition duration
-      var HOLD_MS = 2000;       // how long each photo rests before auto-advancing
+      var HOLD_MS = 1500;       // how long each photo rests before auto-advancing
 
       /* auto-rotate only while any part of the carousel is on screen; a manual
          arrow tap or swipe also goes through go(), which restarts the hold so
@@ -2845,8 +2845,10 @@
       }
       if('IntersectionObserver' in window){
         new IntersectionObserver(function(entries){
+          var wasOnScreen = onScreen;
           onScreen = entries[0].isIntersecting;
-          scheduleAuto(HOLD_MS);
+          /* start spinning the moment it scrolls into view, no initial wait */
+          scheduleAuto(onScreen && !wasOnScreen ? 0 : HOLD_MS);
         }, {threshold:0}).observe(root);
       }
 
