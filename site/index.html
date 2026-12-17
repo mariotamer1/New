@@ -193,14 +193,14 @@
      right next to the logo so it never fights the nav links for the same
      centered space the way an absolutely-centered badge did */
   .promo-header-badge{
-    display:flex; align-items:center; gap:7px; border:none; cursor:pointer; white-space:nowrap;
-    background:var(--ochre-light); color:#191305; padding:9px 16px; border-radius:8px;
+    display:flex; align-items:center; gap:7px; border:1px solid rgba(255,255,255,0.35); cursor:pointer; white-space:nowrap;
+    background:#0b0b0c; color:#fff; padding:9px 16px; border-radius:8px;
     font-size:13px; font-weight:700; letter-spacing:0.02em; font-family:inherit;
     opacity:0; pointer-events:none; transition:opacity .9s var(--ease);
   }
   .promo-header-badge.show{opacity:1; pointer-events:auto;}
   .promo-header-badge svg{width:15px; height:15px; flex:0 0 auto;}
-  .promo-header-badge:hover{background:#e8b877;}
+  .promo-header-badge:hover{background:#1c1c1e;}
   @media (max-width:860px){.promo-header-badge{font-size:12px; padding:8px 13px;}}
 
 
@@ -214,9 +214,9 @@
   .c3d-item{
     position:absolute; border-radius:10px; overflow:hidden; background:var(--bg-raised);
     box-shadow:0 24px 60px rgba(0,0,0,0.45); border:1px solid rgba(243,239,228,0.14);
-    transition:transform .65s cubic-bezier(.4,0,.2,1), filter .65s cubic-bezier(.4,0,.2,1),
-      opacity .65s cubic-bezier(.4,0,.2,1), left .65s cubic-bezier(.4,0,.2,1),
-      width .65s cubic-bezier(.4,0,.2,1), height .65s cubic-bezier(.4,0,.2,1), bottom .65s cubic-bezier(.4,0,.2,1);
+    transition:transform .5s cubic-bezier(.4,0,.2,1), filter .5s cubic-bezier(.4,0,.2,1),
+      opacity .5s cubic-bezier(.4,0,.2,1), left .5s cubic-bezier(.4,0,.2,1),
+      width .5s cubic-bezier(.4,0,.2,1), height .5s cubic-bezier(.4,0,.2,1), bottom .5s cubic-bezier(.4,0,.2,1);
     will-change:transform, filter, opacity, left;
   }
   .c3d-item img{
@@ -2823,6 +2823,30 @@
       var animating = false;
       var prevBtn = root.querySelector('.c3d-arrow.prev');
       var nextBtn = root.querySelector('.c3d-arrow.next');
+      var TRANSITION_MS = 500;  // must match the .c3d-item transition duration
+      var HOLD_MS = 2000;       // how long each photo rests before auto-advancing
+
+      /* auto-rotate only while any part of the carousel is on screen; a manual
+         arrow tap or swipe also goes through go(), which restarts the hold so
+         the next auto-advance never lands right on top of the user's own move */
+      var onScreen = false;
+      var autoTimer = null;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function scheduleAuto(delay){
+        clearTimeout(autoTimer);
+        autoTimer = null;
+        if(!onScreen || reduceMotion) return;
+        autoTimer = setTimeout(function(){
+          if(document.hidden){ scheduleAuto(HOLD_MS); return; }
+          go('next');
+        }, delay);
+      }
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          onScreen = entries[0].isIntersecting;
+          scheduleAuto(HOLD_MS);
+        }, {threshold:0}).observe(root);
+      }
 
       function render(){
         items.forEach(function(el, i){
@@ -2845,7 +2869,8 @@
           animating = false;
           if(prevBtn) prevBtn.disabled = false;
           if(nextBtn) nextBtn.disabled = false;
-        }, 650);
+        }, TRANSITION_MS);
+        scheduleAuto(TRANSITION_MS + HOLD_MS);
       }
       if(prevBtn) prevBtn.addEventListener('click', function(){ go('prev'); });
       if(nextBtn) nextBtn.addEventListener('click', function(){ go('next'); });
